@@ -10,35 +10,46 @@ body{font-family:-apple-system,Roboto,sans-serif;background:#0e1424;color:#eaf0f
 .cat{border-radius:20px;padding:22px 10px;text-align:center;color:#fff;cursor:pointer;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .cat:active{transform:scale(.97)}
 .cat .ic{font-size:40px}.cat b{font-size:15px}
+.ic-img{width:72px;height:72px;object-fit:contain;border-radius:16px}
+.ch{display:flex;align-items:center;gap:12px;margin:0 2px 14px}
+.hic{font-size:34px}
+.hic-img{width:52px;height:52px;object-fit:contain;border-radius:12px}
 .back{display:inline-block;background:#172036;color:#9fb0d6;border:1px solid #243052;border-radius:14px;padding:10px 16px;font-size:14px;margin-bottom:14px;cursor:pointer}
-h2{font-size:20px;margin:0 2px 12px}
+h2{font-size:20px}
 .item{background:#172036;border-radius:16px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .item b{font-size:15px}.item small{display:block;color:#9fb0d6;font-size:12px;margin-top:3px}
+.pr{display:block;font-weight:700;font-size:15px;color:#22d3ee;margin-top:4px}
 .buy{flex:none;background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:12px}
 .soon{text-align:center;color:#9fb0d6;padding:40px 10px}
 </style></head><body><div id="app"></div>
 <script>
-const TG="ник";
+const TG="ТВОЙНИК";
+const MARKUP=15;
+function P(b){return Math.ceil(b*(1+MARKUP/100))}
 const CATS=[
-{id:"pubg",n:"PUBG Mobile",ic:"🔫",c:"#f59e0b,#b45309",items:[["60 UC","Пополнение по ID"],["325 UC","Пополнение по ID"],["660 UC","Пополнение по ID"],["1800 UC","Пополнение по ID"]]},
-{id:"ml",n:"Mobile Legends",ic:"⚔️",c:"#3b82f6,#1e3a8a",items:[["35 алмазов"],["55 алмазов"],["165 алмазов"],["275 алмазов"],["565 алмазов"],["1155 алмазов"],["1765 алмазов"],["2975 алмазов"],["6000 алмазов"],["Weekly Diamond Pass","Недельный пропуск"]]},
-{id:"fortnite",n:"Fortnite",ic:"🪂",c:"#a855f7,#6b21a8",items:[["800 V-Bucks"],["2400 V-Bucks"],["4500 V-Bucks"]]},
-{id:"genshin",n:"Genshin Impact",ic:"✨",c:"#14b8a6,#0f766e",items:[["60 кристаллов"],["330 кристаллов"],["1090 кристаллов"],["2240 кристаллов"],["3880 кристаллов"],["8080 кристаллов"]]},
-{id:"standoff",n:"Standoff 2",ic:"🎯",c:"#ef4444,#991b1b",items:[["100 голды"],["200 голды"],["300 голды"],["500 голды"],["1000 голды"]]},
-{id:"freefire",n:"Free Fire",ic:"🔥",c:"#f97316,#9a3412",items:[["Недельный ваучер"],["Месячный ваучер"]]},
-{id:"roblox",n:"Roblox",ic:"🧱",c:"#64748b,#1e293b",items:[["400 Robux","Код подарочной карты (RU)"]]},
+{id:"pubg",n:"PUBG Mobile",ic:"🔫",img:"img/pubg.png",c:"#f59e0b,#b45309",items:[["60 UC","Пополнение по ID",78],["325 UC","Пополнение по ID",390],["660 UC","Пополнение по ID",780],["1800 UC","Пополнение по ID",1950]]},
+{id:"ml",n:"Mobile Legends",ic:"⚔️",img:"img/mlbb.png",c:"#3b82f6,#1e3a8a",items:[["35 алмазов","",52],["55 алмазов","",82],["165 алмазов","",249],["275 алмазов","",413],["565 алмазов","",827],["1155 алмазов","",1659],["1765 алмазов","",2481],["2975 алмазов","",4140],["6000 алмазов","",8267],["Weekly Diamond Pass","Недельный пропуск"]]},
+{id:"fortnite",n:"Fortnite",ic:"🪂",img:"img/fortnite.png",c:"#a855f7,#6b21a8",items:[["800 V-Bucks"],["2400 V-Bucks"],["4500 V-Bucks"]]},
+{id:"genshin",n:"Genshin Impact",ic:"✨",img:"img/genshin.png",c:"#14b8a6,#0f766e",items:[["60 кристаллов","",85],["330 кристаллов","",427],["1090 кристаллов","",1278],["2240 кристаллов","",2556],["3880 кристаллов","",4258],["8080 кристаллов","",8516]]},
+{id:"standoff",n:"Standoff 2",ic:"🎯",img:"img/standoff2.png",c:"#ef4444,#991b1b",items:[["100 голды"],["200 голды"],["300 голды"],["500 голды"],["1000 голды"]]},
+{id:"freefire",n:"Free Fire",ic:"🔥",img:"img/freefire.png",c:"#f97316,#9a3412",items:[["Недельный ваучер","",134],["Месячный ваучер","",484]]},
+{id:"roblox",n:"Roblox",ic:"🧱",img:"img/roblox.png",c:"#64748b,#1e293b",items:[["400 Robux","Код подарочной карты (RU)",437]]},
 {id:"fifa",n:"FIFA",ic:"⚽",c:"#22c55e,#166534",items:[]},
 {id:"apple",n:"Apple",ic:"🍎",c:"#94a3b8,#334155",items:[]}
 ];
 const app=document.getElementById("app");
 const HD='<div class="hd"><h1>🎮 Tokzy Shop</h1><p>Игровые товары: быстро и безопасно</p></div>';
+function ico(x,cls){
+  if(!x.img)return '<span class="'+cls+'">'+x.ic+'</span>';
+  return '<img class="'+cls+'-img" src="'+x.img+'" alt="" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'\'"><span class="'+cls+'" style="display:none">'+x.ic+'</span>';
+}
 function go(){
   const c=CATS.find(x=>x.id===location.hash.slice(1));
   if(!c){
-    app.innerHTML=HD+'<div class="grid">'+CATS.map(x=>'<div class="cat" style="background:linear-gradient(135deg,'+x.c+')" onclick="location.hash=\''+x.id+'\'"><span class="ic">'+x.ic+'</span><b>'+x.n+'</b></div>').join('')+'</div>';
+    app.innerHTML=HD+'<div class="grid">'+CATS.map(x=>'<div class="cat" style="background:linear-gradient(135deg,'+x.c+')" onclick="location.hash=\''+x.id+'\'">'+ico(x,'ic')+'<b>'+x.n+'</b></div>').join('')+'</div>';
   }else{
-    app.innerHTML='<div class="back" onclick="history.back()">← Назад</div><h2>'+c.ic+' '+c.n+'</h2>'+
-    (c.items.length?c.items.map(i=>'<div class="item"><div><b>'+i[0]+'</b>'+(i[1]?'<small>'+i[1]+'</small>':'')+(i[2]?'<small>'+i[2]+' ₽</small>':'')+'</div><a class="buy" href="https://t.me/'+TG+'?text='+encodeURIComponent('Хочу купить: '+c.n+' — '+i[0])+'">Купить</a></div>').join(''):'<div class="soon">Скоро здесь появятся товары</div>');
+    app.innerHTML='<div class="back" onclick="history.back()">← Назад</div><div class="ch">'+ico(c,'hic')+'<h2>'+c.n+'</h2></div>'+
+    (c.items.length?c.items.map(i=>{const p=i[2]?P(i[2]):0;return '<div class="item"><div><b>'+i[0]+'</b>'+(i[1]?'<small>'+i[1]+'</small>':'')+(p?'<span class="pr">'+p+' ₽</span>':'')+'</div><a class="buy" href="https://t.me/'+TG+'?text='+encodeURIComponent('Хочу купить: '+c.n+' — '+i[0]+(p?' ('+p+' ₽)':''))+'">Купить</a></div>'}).join(''):'<div class="soon">Скоро здесь появятся товары</div>');
   }
   window.scrollTo(0,0);
 }
