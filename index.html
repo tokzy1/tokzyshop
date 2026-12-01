@@ -1,9 +1,46 @@
-<!DOCTYPE html><!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tokzy Shop</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;font-family:-apple-system,Roboto,sans-serif;background:#0e1424;color:#eaf0ff;padding:20px}
-.box{background:linear-gradient(135deg,#7c5cff,#22d3ee);border-radius:28px;padding:40px 28px;max-width:420px}
-h1{font-size:30px}p{margin-top:12px;opacity:.92}
-</style></head><body><div class="box"><h1>🎮 Tokzy Shop</h1><p>Магазин игровых товаров. Скоро открытие!</p></div></body></html>
+body{font-family:-apple-system,Roboto,sans-serif;background:#0e1424;color:#eaf0ff;padding:16px 14px 40px;max-width:600px;margin:0 auto}
+.hd{background:linear-gradient(135deg,#7c5cff,#22d3ee);border-radius:22px;padding:20px;margin-bottom:16px}
+.hd h1{font-size:22px}.hd p{font-size:13px;opacity:.92;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{border-radius:20px;padding:22px 10px;text-align:center;color:#fff;cursor:pointer;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.cat:active{transform:scale(.97)}
+.cat .ic{font-size:40px}.cat b{font-size:15px}
+.back{display:inline-block;background:#172036;color:#9fb0d6;border:1px solid #243052;border-radius:14px;padding:10px 16px;font-size:14px;margin-bottom:14px;cursor:pointer}
+h2{font-size:20px;margin:0 2px 12px}
+.item{background:#172036;border-radius:16px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item b{font-size:15px}.item small{display:block;color:#9fb0d6;font-size:12px;margin-top:3px}
+.buy{flex:none;background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:12px}
+.soon{text-align:center;color:#9fb0d6;padding:40px 10px}
+</style></head><body><div id="app"></div>
+<script>
+const TG="ник";
+const CATS=[
+{id:"pubg",n:"PUBG Mobile",ic:"🔫",c:"#f59e0b,#b45309",items:[["60 UC","Пополнение по ID"],["325 UC","Пополнение по ID"],["660 UC","Пополнение по ID"],["1800 UC","Пополнение по ID"]]},
+{id:"ml",n:"Mobile Legends",ic:"⚔️",c:"#3b82f6,#1e3a8a",items:[["35 алмазов"],["55 алмазов"],["165 алмазов"],["275 алмазов"],["565 алмазов"],["1155 алмазов"],["1765 алмазов"],["2975 алмазов"],["6000 алмазов"],["Weekly Diamond Pass","Недельный пропуск"]]},
+{id:"fortnite",n:"Fortnite",ic:"🪂",c:"#a855f7,#6b21a8",items:[["800 V-Bucks"],["2400 V-Bucks"],["4500 V-Bucks"]]},
+{id:"genshin",n:"Genshin Impact",ic:"✨",c:"#14b8a6,#0f766e",items:[["60 кристаллов"],["330 кристаллов"],["1090 кристаллов"],["2240 кристаллов"],["3880 кристаллов"],["8080 кристаллов"]]},
+{id:"standoff",n:"Standoff 2",ic:"🎯",c:"#ef4444,#991b1b",items:[["100 голды"],["200 голды"],["300 голды"],["500 голды"],["1000 голды"]]},
+{id:"freefire",n:"Free Fire",ic:"🔥",c:"#f97316,#9a3412",items:[["Недельный ваучер"],["Месячный ваучер"]]},
+{id:"roblox",n:"Roblox",ic:"🧱",c:"#64748b,#1e293b",items:[["400 Robux","Код подарочной карты (RU)"]]},
+{id:"fifa",n:"FIFA",ic:"⚽",c:"#22c55e,#166534",items:[]},
+{id:"apple",n:"Apple",ic:"🍎",c:"#94a3b8,#334155",items:[]}
+];
+const app=document.getElementById("app");
+const HD='<div class="hd"><h1>🎮 Tokzy Shop</h1><p>Игровые товары: быстро и безопасно</p></div>';
+function go(){
+  const c=CATS.find(x=>x.id===location.hash.slice(1));
+  if(!c){
+    app.innerHTML=HD+'<div class="grid">'+CATS.map(x=>'<div class="cat" style="background:linear-gradient(135deg,'+x.c+')" onclick="location.hash=\''+x.id+'\'"><span class="ic">'+x.ic+'</span><b>'+x.n+'</b></div>').join('')+'</div>';
+  }else{
+    app.innerHTML='<div class="back" onclick="history.back()">← Назад</div><h2>'+c.ic+' '+c.n+'</h2>'+
+    (c.items.length?c.items.map(i=>'<div class="item"><div><b>'+i[0]+'</b>'+(i[1]?'<small>'+i[1]+'</small>':'')+(i[2]?'<small>'+i[2]+' ₽</small>':'')+'</div><a class="buy" href="https://t.me/'+TG+'?text='+encodeURIComponent('Хочу купить: '+c.n+' — '+i[0])+'">Купить</a></div>').join(''):'<div class="soon">Скоро здесь появятся товары</div>');
+  }
+  window.scrollTo(0,0);
+}
+window.onhashchange=go;go();
+</script></body></html>
