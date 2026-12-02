@@ -60,8 +60,10 @@ const CATS=[
 {id:"fifa",t:"g",n:"FIFA",s:"Скоро",ic:"⚽",pi:"⚽",c:"#22c55e,#166534",items:[]},
 {id:"apple",t:"s",n:"Apple",s:"Подарочные карты",ic:"🍎",pi:"🍎",c:"#94a3b8,#334155",items:[]}
 ];
+(window.NEWCAT||[]).forEach(n=>CATS.push(Object.assign({s:"",pi:n.ic,items:[]},n)));
 window.BASE={};CATS.forEach(c=>{BASE[c.id]=c.items.slice()});
 (function(){const H=window.HIDE||[],A=window.ADD||[];CATS.forEach(c=>{c.items=BASE[c.id].filter(i=>H.indexOf(c.id+"|"+i[0])<0).concat(A.filter(a=>a.c===c.id).map(a=>[a.n,a.d||"",0,undefined,undefined,a.p]))})})();
+(function(){const M=window.IMGS||{};CATS.forEach(c=>{if((M.cat||{})[c.id])c.img=M.cat[c.id]})})();
 let AT=0;function adm(){if(++AT>=5){AT=0;window.openAdmin&&openAdmin()}clearTimeout(window.AX);window.AX=setTimeout(()=>{AT=0},2000)}
 const BN=[["Игровые товары","Быстро и безопасно","#7c5cff,#22d3ee"],["Пополнение по ID","PUBG, Mobile Legends, Genshin и другие","#f59e0b,#ef4444"],["Есть вопрос?","Пишите мне в Telegram: @TT_TOKZY","#14b8a6,#3b82f6"]];
 const $=s=>document.querySelector(s),app=$("#app");
@@ -73,8 +75,21 @@ const FT='<div class="ft">Все логотипы и названия прина
 function h(x){location.hash=x}
 function tab(x){TAB=x;Q="";home()}
 function tile(x){return '<div class="tile" style="background:linear-gradient(135deg,'+x.c+')">'+(x.img?'<img src="'+x.img+'" alt="">':'<span>'+x.ic+'</span>')+'</div>'}
-function PI(c,i){const k=i[4]||c.ik;return k&&IC[k]?'<img src="'+IC[k]+'" alt="">':((c.gi&&c.gi[i[3]])||c.pi)}
-function card(c,i){const p=PR(c,i),u="https://t.me/"+TG+"?text="+encodeURIComponent("Хочу купить: "+c.n+" — "+i[0]+(p?" ("+p+" ₽)":""));return '<a class="pc" href="'+u+'"><div class="pi">'+PI(c,i)+'</div><b>'+i[0]+'</b>'+(i[1]?'<small>'+i[1]+'</small>':'')+'<div class="pp">'+(p?p+' ₽':'Цена по запросу')+'</div></a>'}
+function PI(c,i){const M=window.IMGS||{},u=(M.item||{})[c.id+"|"+i[0]]||(M.icon||{})[c.id];if(u)return '<img src="'+u+'" alt="">';const k=i[4]||c.ik;return k&&IC[k]?'<img src="'+IC[k]+'" alt="">':((c.gi&&c.gi[i[3]])||c.pi)}
+window.BUYS=[];
+(function(){const q=document.createElement("style");q.textContent="#idm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:flex-end}#idm .idb{background:#0f0f14;width:100%;max-width:600px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid #1d1d27}#idm p{font-size:13px;color:#9fb0d6;margin:8px 0 12px}#idm input{width:100%;background:#000;border:1px solid #1d1d27;border-radius:14px;padding:14px;color:#eaf0ff;font-size:16px;outline:none}#idm input:focus{border-color:#7c5cff}#idm .r{display:flex;gap:10px;margin-top:14px}#idm button{flex:1;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:600;color:#fff;background:#1d1d27}#idm button.ok{background:linear-gradient(135deg,#7c5cff,#22d3ee)}#idm em{display:block;color:#f87171;font-size:12px;font-style:normal;min-height:16px;margin-top:6px}";document.head.appendChild(q)})();
+const NOID=["roblox","apple","fifa"],IDH={ml:"Ваш ID и Zone ID, например 12345678 (1234)",genshin:"Ваш UID и сервер",pubg:"Ваш ID игрока PUBG Mobile",freefire:"Ваш ID игрока Free Fire",standoff:"Ваш ID игрока Standoff 2",fortnite:"Ник или email аккаунта Epic Games"};
+const escH=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function go2(c,i,id){const p=PR(c,i),u="https://t.me/"+TG+"?text="+encodeURIComponent("Хочу купить: "+c.n+" — "+i[0]+(p?" ("+p+" ₽)":"")+(id?"\nID: "+id:""));if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else location.href=u}
+function buy(n){const c=BUYS[n][0],i=BUYS[n][1];
+ if(NOID.indexOf(c.id)>=0){go2(c,i,"");return false}
+ const d=document.createElement("div");d.id="idm";
+ d.innerHTML='<div class="idb"><b>'+escH(c.n)+' — '+escH(i[0])+'</b><p>'+escH(IDH[c.id]||"Введите ваш игровой ID")+'</p><input id="idv" autocomplete="off"><em id="ide"></em><div class="r"><button id="idc">Отмена</button><button class="ok" id="idk">Продолжить</button></div></div>';
+ document.body.appendChild(d);const v=$("#idv");try{v.value=localStorage.getItem("pid_"+c.id)||""}catch(x){}
+ $("#idc").onclick=()=>d.remove();
+ $("#idk").onclick=()=>{const id=v.value.trim();if(id.length<4){$("#ide").textContent="Введите ID полностью";return}try{localStorage.setItem("pid_"+c.id,id)}catch(x){}d.remove();go2(c,i,id)};
+ return false}
+function card(c,i){const p=PR(c,i),u="https://t.me/"+TG+"?text="+encodeURIComponent("Хочу купить: "+c.n+" — "+i[0]+(p?" ("+p+" ₽)":""));const bi=BUYS.push([c,i])-1;return '<a class="pc" href="#" onclick="return buy('+bi+')"><div class="pi">'+PI(c,i)+'</div><b>'+i[0]+'</b>'+(i[1]?'<small>'+i[1]+'</small>':'')+'<div class="pp">'+(p?p+' ₽':'Цена по запросу')+'</div></a>'}
 function res(){
   const q=Q.trim().toLowerCase(),el=$("#res");
   if(q){const o=[];CATS.forEach(c=>{const m=c.n.toLowerCase().includes(q);c.items.forEach(i=>{if(m||i[0].toLowerCase().includes(q))o.push(card(c,i))})});el.innerHTML=o.length?'<div class="pg">'+o.join('')+'</div>':'<div class="soon">Ничего не найдено</div>';return}
