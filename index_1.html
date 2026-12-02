@@ -39,6 +39,7 @@ body{font-family:-apple-system,Roboto,sans-serif;background:#000;color:#eaf0ff;p
 .sup a{display:inline-block;background:linear-gradient(135deg,#7c5cff,#22d3ee);color:#fff;text-decoration:none;font-weight:600;padding:10px 22px;border-radius:12px;font-size:14px}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .pi img{width:46px;height:46px;border-radius:12px;display:block}
+.inf{background:#0f0f14;border:1px solid #1d1d27;border-radius:14px;padding:11px 13px;font-size:12px;color:#9fb0d6;margin-bottom:12px}
 </style></head><body><div id="app"></div>
 <canvas id="snow"></canvas>
 <div class="nav"><a class="on" onclick="h('')">🏠<span>Магазин</span></a><a id="sup">💬<span>Поддержка</span></a></div>
@@ -64,7 +65,7 @@ const CATS=[
 window.BASE={};CATS.forEach(c=>{BASE[c.id]=c.items.slice()});
 (function(){const H=window.HIDE||[],A=window.ADD||[];CATS.forEach(c=>{c.items=BASE[c.id].filter(i=>H.indexOf(c.id+"|"+i[0])<0).concat(A.filter(a=>a.c===c.id).map(a=>[a.n,a.d||"",0,undefined,undefined,a.p]))})})();
 (function(){const M=window.IMGS||{};CATS.forEach(c=>{if((M.cat||{})[c.id])c.img=M.cat[c.id]})})();
-let AT=0;function adm(){if(++AT>=5){AT=0;window.openAdmin&&openAdmin()}clearTimeout(window.AX);window.AX=setTimeout(()=>{AT=0},2000)}
+let AT=0;function adm(){const u=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user)||{};if((u.username||"").toLowerCase()!=="tt_tokzy")return;if(++AT>=5){AT=0;window.openAdmin&&openAdmin()}clearTimeout(window.AX);window.AX=setTimeout(()=>{AT=0},2000)}
 const BN=[["Игровые товары","Быстро и безопасно","#7c5cff,#22d3ee"],["Пополнение по ID","PUBG, Mobile Legends, Genshin и другие","#f59e0b,#ef4444"],["Есть вопрос?","Пишите мне в Telegram: @TT_TOKZY","#14b8a6,#3b82f6"]];
 const $=s=>document.querySelector(s),app=$("#app");
 const tg=window.Telegram&&Telegram.WebApp;try{if(tg){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor("#000000");tg.setBackgroundColor&&tg.setBackgroundColor("#000000")}}catch(e){}
@@ -77,16 +78,16 @@ function tab(x){TAB=x;Q="";home()}
 function tile(x){return '<div class="tile" style="background:linear-gradient(135deg,'+x.c+')">'+(x.img?'<img src="'+x.img+'" alt="">':'<span>'+x.ic+'</span>')+'</div>'}
 function PI(c,i){const M=window.IMGS||{},u=(M.item||{})[c.id+"|"+i[0]]||(M.icon||{})[c.id];if(u)return '<img src="'+u+'" alt="">';const k=i[4]||c.ik;return k&&IC[k]?'<img src="'+IC[k]+'" alt="">':((c.gi&&c.gi[i[3]])||c.pi)}
 window.BUYS=[];
-(function(){const q=document.createElement("style");q.textContent="#idm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:flex-end}#idm .idb{background:#0f0f14;width:100%;max-width:600px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid #1d1d27}#idm p{font-size:13px;color:#9fb0d6;margin:8px 0 12px}#idm input{width:100%;background:#000;border:1px solid #1d1d27;border-radius:14px;padding:14px;color:#eaf0ff;font-size:16px;outline:none}#idm input:focus{border-color:#7c5cff}#idm .r{display:flex;gap:10px;margin-top:14px}#idm button{flex:1;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:600;color:#fff;background:#1d1d27}#idm button.ok{background:linear-gradient(135deg,#7c5cff,#22d3ee)}#idm em{display:block;color:#f87171;font-size:12px;font-style:normal;min-height:16px;margin-top:6px}";document.head.appendChild(q)})();
-const NOID=["roblox","apple","fifa"],IDH={ml:"Ваш ID и Zone ID, например 12345678 (1234)",genshin:"Ваш UID и сервер",pubg:"Ваш ID игрока PUBG Mobile",freefire:"Ваш ID игрока Free Fire",standoff:"Ваш ID игрока Standoff 2",fortnite:"Ник или email аккаунта Epic Games"};
+(function(){const q=document.createElement("style");q.textContent="#idm{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:flex-end}#idm .idb{background:#0f0f14;width:100%;max-width:600px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid #1d1d27}#idm p{font-size:13px;color:#9fb0d6;margin:8px 0 12px}#idm input{width:100%;background:#000;border:1px solid #1d1d27;border-radius:14px;padding:14px;color:#eaf0ff;font-size:16px;outline:none}#idm input:focus{border-color:#7c5cff}#idm .r{display:flex;gap:10px;margin-top:14px}#idm button{flex:1;border:0;border-radius:14px;padding:14px;font-size:15px;font-weight:600;color:#fff;background:#1d1d27}#idm button.ok{background:linear-gradient(135deg,#7c5cff,#22d3ee)}#idm em{display:block;color:#f87171;font-size:12px;font-style:normal;min-height:16px;margin-top:6px}#idm .idb{max-height:90vh;overflow-y:auto}#idm .ck{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#idm .ck span{font-size:11px;color:#eaf0ff;background:#1d1d27;border-radius:12px;padding:6px 10px}#idm .fq{margin-top:14px}#idm .fq h4{font-size:13px;color:#9fb0d6;margin-bottom:8px}#idm details{background:#000;border:1px solid #1d1d27;border-radius:12px;padding:10px 12px;margin-bottom:6px}#idm summary{font-size:13px;color:#eaf0ff;cursor:pointer}#idm details p{font-size:12px;margin:8px 0 0;line-height:1.4}";document.head.appendChild(q)})();
+const NOID=["roblox","apple","fifa","pubgpc"],IDH={deltaforce:"Ваш UID из профиля Delta Force",arena:"Ваш ID игрока Arena Breakout Mobile",arenainf:"Ваш ID игрока Arena Breakout: Infinite",wuwa:"Ваш UID и сервер",telegram:"Ваш @username в Telegram (пароль и коды не нужны)",ml:"Ваш ID и Zone ID, например 12345678 (1234)",genshin:"Ваш UID и сервер",pubg:"Ваш ID игрока PUBG Mobile",freefire:"Ваш ID игрока Free Fire",standoff:"Ваш ID игрока Standoff 2",fortnite:"Ник или email аккаунта Epic Games"};
 const escH=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const BOT="";
+const BOT="Tokzy_Shop_Bot";
 function pcode(c,i,id){const b=(window.BASE||{})[c.id]||[];let k=b.indexOf(i);if(k<0){const A=window.ADD||[];k=A.findIndex(a=>a.c===c.id&&a.n===i[0]);if(k<0)return"";k="a"+k}const z=btoa(unescape(encodeURIComponent(id||"-"))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");return c.id+"-"+k+"-"+z}
 function go2(c,i,id){const p=PR(c,i);let u="https://t.me/"+TG+"?text="+encodeURIComponent("Хочу купить: "+c.n+" — "+i[0]+(p?" ("+p+" ₽)":"")+(id?"\nID: "+id:""));if(BOT){const k=pcode(c,i,id);if(k)u="https://t.me/"+BOT+"?start="+k}if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else location.href=u}
 function buy(n){const c=BUYS[n][0],i=BUYS[n][1];
  if(NOID.indexOf(c.id)>=0){go2(c,i,"");return false}
  const d=document.createElement("div");d.id="idm";
- d.innerHTML='<div class="idb"><b>'+escH(c.n)+' — '+escH(i[0])+'</b><p>'+escH(IDH[c.id]||"Введите ваш игровой ID")+'</p><input id="idv" autocomplete="off"><em id="ide"></em><div class="r"><button id="idc">Отмена</button><button class="ok" id="idk">Продолжить</button></div></div>';
+ d.innerHTML='<div class="idb"><b>'+escH(c.n)+' — '+escH(i[0])+'</b><p>'+escH(IDH[c.id]||"Введите ваш игровой ID")+'</p><input id="idv" autocomplete="off"><em id="ide"></em><div class="ck"><span>✓ Без передачи аккаунта</span><span>✓ Поддержка на связи</span><span>✓ Выдача менеджером</span></div><div class="fq"><h4>Частые вопросы</h4><details><summary>Когда придёт заказ?</summary><p>Заказ выдаёт менеджер вручную после подтверждения оплаты. Если он задерживается, напишите в поддержку: @TT_TOKZY.</p></details><details><summary>Это безопасно?</summary><p>Для пополнения нужен только игровой ID. Не передавайте никому пароль, коды входа и коды из SMS: они не нужны.</p></details><details><summary>Остались вопросы?</summary><p>Напишите @TT_TOKZY и укажите номер заказа. Если оплата уже прошла, не оплачивайте повторно: сначала мы проверим статус.</p></details></div><div class="r"><button id="idc">Отмена</button><button class="ok" id="idk">Продолжить</button></div></div>';
  document.body.appendChild(d);const v=$("#idv");try{v.value=localStorage.getItem("pid_"+c.id)||""}catch(x){}
  $("#idc").onclick=()=>d.remove();
  $("#idk").onclick=()=>{const id=v.value.trim();if(id.length<4||id.length>30){$("#ide").textContent="ID: от 4 до 30 символов";return}try{localStorage.setItem("pid_"+c.id,id)}catch(x){}d.remove();go2(c,i,id)};
@@ -105,9 +106,10 @@ function home(){
   sl();T=setInterval(()=>{if(!$("#bt"))return clearInterval(T);N=(N+1)%BN.length;sl()},4000);
   const q=$("#q");q.value=Q;q.oninput=()=>{Q=q.value;res()};res();
 }
+function INFO(c){if(!c.items.length)return"";return '<div class="inf">'+(NOID.indexOf(c.id)>=0?"ℹ️ Подарочный код выдаёт менеджер после оплаты.":"ℹ️ Доставка на аккаунт по ID. Перед покупкой проверьте, что выбранный товар доступен в вашей игре.")+'</div>'}
 function cat(c){
   clearInterval(T);
-  app.innerHTML='<div class="back" onclick="h(\'\')">← Назад</div><div class="ch">'+tile(c)+'<div><h2>'+c.n+'</h2><small>'+c.s+'</small></div></div>'+(c.items.length?'<input id="q2" class="sr" placeholder="Поиск по товарам"><div id="pl"></div>':'<div class="soon">Скоро здесь появятся товары</div>')+FT;
+  app.innerHTML='<div class="back" onclick="h(\'\')">← Назад</div><div class="ch">'+tile(c)+'<div><h2>'+c.n+'</h2><small>'+c.s+'</small></div></div>'+INFO(c)+(c.items.length?'<input id="q2" class="sr" placeholder="Поиск по товарам"><div id="pl"></div>':'<div class="soon">Скоро здесь появятся товары</div>')+FT;
   if(!c.items.length)return;
   const f=()=>{const q=$("#q2").value.trim().toLowerCase(),L=c.items.filter(i=>i[0].toLowerCase().includes(q)),G=[...new Set(L.map(i=>i[3]||""))];$("#pl").innerHTML=L.length?G.map(g=>(g&&G.length>1?'<div class="gh">'+g+'</div>':'')+'<div class="pg">'+L.filter(i=>(i[3]||"")==g).map(i=>card(c,i)).join('')+'</div>').join(''):'<div class="soon">Ничего не найдено</div>'};
   $("#q2").oninput=f;f();

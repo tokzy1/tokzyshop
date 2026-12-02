@@ -10,7 +10,7 @@ st.textContent="#adm{position:fixed;inset:0;z-index:99;background:#000;overflow:
 document.head.appendChild(st);
 const box=()=>{let d=$("#adm");if(!d){d=document.createElement("div");d.id="adm";document.body.appendChild(d)}return d};
 function msg(t,ok){const m=$("#am");if(m){m.textContent=t;m.style.color=ok?"#34d399":"#f87171"}}
-function L(){box().innerHTML='<div class="ah"><b>🔐 Вход админа</b><button data-do="x">✕</button></div><p style="font-size:13px;opacity:.8;margin-bottom:10px">Вставь ключ GitHub (fine-grained token) для репозитория tokzyshop.</p><input id="tk" placeholder="github_pat_..."><button class="as" data-do="l">Войти</button><div id="am"></div>'}
+function L(){box().innerHTML='<div class="ah"><b>🔐 Вход админа</b><button data-do="x">✕</button></div><p style="font-size:13px;opacity:.8;margin-bottom:10px">Вставь ключ GitHub (fine-grained token) для репозитория tokzyshop.</p><input id="tk" type="password" autocomplete="off" placeholder="github_pat_..."><button class="as" data-do="l">Войти</button><div id="am"></div>'}
 const ciOf=c=>c[0]==="a"?CATS.findIndex(x=>x.id===S.a[+c.slice(1)].c):+c.split("_")[0];
 const keyOf=c=>{if(c[0]==="a"){const a=S.a[+c.slice(1)];return a.c+"|"+a.n}const p=c.split("_");return CATS[p[0]].id+"|"+BASE[CATS[p[0]].id][p[1]][0]};
 const PB=(t,c,l)=>'<button data-do="p" data-t="'+t+'" data-c="'+c+'">'+(l||"🖼")+'</button>';
@@ -38,6 +38,7 @@ async function save(){
 }
 async function shrink(f,mx){const im=await createImageBitmap(f),r=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/png").split(",")[1]}
 window.openAdmin=function(){
+ const u=(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user)||{};if((u.username||"").toLowerCase()!=="tt_tokzy")return;
  const M=window.IMGS||{};
  S={m:window.MARKUP==null?50:window.MARKUP,o:Object.assign({},window.OVR||{}),a:(window.ADD||[]).map(a=>Object.assign({},a)),h:new Set(window.HIDE||[]),nc:(window.NEWCAT||[]).map(n=>Object.assign({},n)),im:{cat:Object.assign({},M.cat),icon:Object.assign({},M.icon),item:Object.assign({},M.item)},op:-1};
  tok()?R():L();
