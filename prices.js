@@ -1,6 +1,6 @@
-// ЦЕНЫ И КАРТИНКИ МАГАЗИНА. Файл создаёт админ-режим, можно править и руками.
+// Файл создаёт админ-режим. Можно править и руками.
 window.MARKUP = 50;
-window.OVR = {};
+window.OVR = {"fortnite|800 V-Bucks":499,"fortnite|2400 V-Bucks":1149,"fortnite|4500 V-Bucks":1899};
 window.ADD = [];
 window.HIDE = [];
 window.IMGS = {"cat":{},"icon":{},"item":{}};
